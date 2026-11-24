@@ -1,8 +1,5 @@
 `timescale 1ns/1ps
 
-// Integrated 8-lane SIMD processor wrapper.
-// Operand storage updates synchronously; decode and lane execution are
-// combinational after the register outputs and opcode settle.
 module simd_processor_top (
     input         clk,
     input         reset,

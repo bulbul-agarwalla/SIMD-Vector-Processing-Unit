@@ -1,14 +1,3 @@
-// Vector Register File for the 8-lane SIMD Vector Processing Unit.
-//
-// Holds the two 64-bit source operands (Vector A and Vector B) that feed
-// simd_top. Each vector packs eight 8-bit lanes: lane i = vector[i*8 +: 8].
-//
-// - Updates on the rising edge of clk.
-// - reset is active-high and synchronous; it clears both vectors and takes
-//   priority over the write enables.
-// - write_enable_a / write_enable_b are independent; when an enable is low
-//   that register keeps its previous value.
-
 `timescale 1ns / 1ps
 
 module vector_register (

@@ -1,36 +1,5 @@
 `timescale 1ns/1ps
 
-// =============================================================================
-// Module      : control_unit
-// Project     : 8-Lane SIMD Vector Processing Unit
-// Author      : Shourya Pratap
-// Description : Combinational SIMD Control Unit and Opcode Decoder.
-//               Accepts a 3-bit instruction opcode, decodes it, produces a
-//               3-bit ALU control opcode that is broadcast to all eight SIMD
-//               lanes, asserts operation_valid for supported operations, and
-//               provides a 5-bit one-hot op_select bus for external steering.
-//               Invalid opcodes (101, 110, 111) are handled safely by
-//               defaulting to opcode 000 (ADD) while de-asserting valid.
-//
-// Interface:
-//   Inputs:
-//     opcode[2:0]       – Raw 3-bit instruction opcode from instruction fetch.
-//   Outputs:
-//     alu_opcode[2:0]   – Decoded opcode forwarded to all 8 ALU lanes.
-//     operation_valid   – 1 = supported operation; 0 = invalid / NOP.
-//     op_select[4:0]    – One-hot decode: {LT, OR, AND, SUB, ADD}.
-//
-// Opcode Table:
-//   000  ADD  – Vector addition
-//   001  SUB  – Vector subtraction
-//   010  AND  – Bitwise AND
-//   011  OR   – Bitwise OR
-//   100  LT   – Less-than comparison
-//   101  ---  – INVALID (safe default applied)
-//   110  ---  – INVALID (safe default applied)
-//   111  ---  – INVALID (safe default applied)
-// =============================================================================
-
 module control_unit (
     // -------------------------------------------------------------------------
     // Inputs
